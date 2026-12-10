@@ -38,7 +38,6 @@ canvas { display: block; cursor: crosshair; }
 </style>
 </head>
 <body>
-
 <div id="giris" class="ek"><div class="kt">
 <h2 style="margin:0 0 8px;color:#e94560;font-size:20px">🧟 ZOMBİ ŞEHRİ: METROPOL</h2>
 <input id="adIn" placeholder="Kahraman Adını Gir..." maxlength="15">
@@ -622,7 +621,19 @@ function dongu() {
     }
     cx.fillStyle = "#2ecc71"; cx.beginPath(); cx.arc(mx + (p.x / HARITA_W) * mw, my + (p.y / HARITA_H) * mh, 4, 0, Math.PI * 2); cx.fill();
 
-    if (p.can <= 0) { alert("Yenildin! Skorun kaydedildi."); cik(); return; }
+    if (p.can <= 0) {
+        sesPatla();
+        p.can = p.max;
+        if (kislalar.length > 0) {
+            p.x = kislalar[0].x;
+            p.y = kislalar[0].y;
+        } else {
+            p.x = 250;
+            p.y = 250;
+        }
+        mer = [];
+    }
+
     document.getElementById("hCan").innerText = Math.ceil(p.can);
     document.getElementById("hPar").innerText = p.para;
     document.getElementById("hSv").innerText = p.sv;
@@ -630,7 +641,9 @@ function dongu() {
     document.getElementById("hKis").innerText = kislalar.length + "/5";
     document.getElementById("kSayHud").innerText = kislalar.length;
     requestAnimationFrame(dongu);
-}
+    }
 </script>
 </body>
 </html>
+
+
