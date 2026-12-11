@@ -49,6 +49,7 @@ canvas { display: block; cursor: crosshair; }
 <div class="kr" onclick="sec('🦸‍♂️','#e74c3c',170,5.2,28,this)">🦸‍♂️<br><b>Kahraman</b><br><small>Elit Sınıf</small></div>
 </div>
 <button class="btn" style="width:100%;padding:11px;font-size:15px" onclick="lobiAc()">Giriş Yap & Lobiye Geç</button>
+<button class="btn gr" style="width:100%;margin-top:6px" onclick="verileriSifirla()">🗑️ Tüm Verileri Sıfırla</button>
 </div></div>
 
 <div id="lobi" class="ek" style="display:none"><div class="kt">
@@ -61,7 +62,7 @@ canvas { display: block; cursor: crosshair; }
 <div id="kDiv" style="display:none;margin-top:8px">
 Oda Kodun: <b id="kodTxt" style="color:#f1c40f;font-size:17px;user-select:all;-webkit-user-select:all">...</b><br>
 <small id="lstTxt" style="color:#4ecca3"></small><br>
-<button class="btn" style="width:100%;margin-top:6px" onclick="baslat()">🚀 Lobiyle Oyunu Başlat</button>
+<button class="btn" style="width:100%;margin-top:6px" onclick="baslat()">🚀 Oyunu Başlat (Sonradan Gelenler Girebilir)</button>
 </div>
 <hr style="border-color:#234;margin:8px 0">
 <input id="katIn" placeholder="Arkadaşının Oda Kodu (sehir-1234)">
@@ -71,6 +72,7 @@ Oda Kodun: <b id="kodTxt" style="color:#f1c40f;font-size:17px;user-select:all;-w
 
 <h4 style="margin:8px 0 4px">🏆 Skor Tablosu</h4>
 <div id="skrDiv" style="font-size:12px;background:#0f3460;padding:8px;border-radius:8px"></div>
+<button class="btn gr" style="width:100%;margin-top:8px" onclick="verileriSifirla()">🗑️ Tüm Verileri Sıfırla</button>
 </div></div>
 
 <div id="hud">
@@ -107,7 +109,7 @@ Oda Kodun: <b id="kodTxt" style="color:#f1c40f;font-size:17px;user-select:all;-w
 <div id="p4" class="pn"><b>🌟 Prestij Sistemi</b><button style="float:right" onclick="pnl('p4')">X</button><hr>
 <p style="font-size:12px;margin:4px 0;color:#ddd">Prestij yaptığında şehir sıfırlanır ama kalıcı güç kazanırsın:</p>
 <div style="background:#0f3460;padding:8px;border-radius:6px;font-size:12px;text-align:left;margin-bottom:8px">
-• 🏰 Maksimum Kışla Limiti: <b id="prKis">5 -> 6</b><br>
+• 🏰 Maksimum Kışla Limiti: <b id="prKis">5 -> 8 (+3)</b><br>
 • 💰 Altın Kazanç Çarpanı: <b id="prAltin">1.0x -> 1.5x</b><br>
 • ⚔️ Hasar Güç Çarpanı: <b id="prGuc">1.0x -> 1.4x</b>
 </div>
@@ -157,7 +159,7 @@ let aktifSilah = 0;
 let maksKisla = 5, prestijFiyat = 2500;
 let temelFiyat = { can:30, kisla:80, kap:50, askGuc:70, askCan:60, has:40, hiz:40, maxCan:40 };
 let bol = 1, akt = 0, tus = {}, bin = [], canv = [], mer = [], ask = [], kislalar = [], maxA = 3, aSv = 1, aCanSv = 1, kSay = 0;
-let joyX = 0, joyY = 0, mobilAtes = false;
+let joyX = 0, joyY = 0, mobilAtes = false, fareBasili = false;
 let peer = null, kur = 0, oda = "", bag = [], kBag = null, uzak = {}, odaUyeleri = [];
 
 const TEMALAR = [
@@ -179,6 +181,13 @@ function tamEkranYap() {
     } else {
         if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
+}
+
+function verileriSifirla() {
+    if (!confirm("Kayıtlı tüm skorlar ve oyun verileri sıfırlanacak. Emin misin?")) return;
+    localStorage.removeItem("skZ");
+    skorListesiGoster();
+    alert("✅ Tüm veriler başarıyla sıfırlandı!");
 }
 
 function silahMenusuCiz() {
@@ -223,7 +232,7 @@ function fiyatlariGuncelle() {
     if (kislalar.length >= maksKisla) document.getElementById("kBtn").innerText = `MAX (${kislalar.length}/${maksKisla})`;
     else document.getElementById("kBtn").innerText = temelFiyat.kisla + "💰";
 
-    document.getElementById("prKis").innerText = `${maksKisla} -> ${maksKisla + 1}`;
+    document.getElementById("prKis").innerText = `${maksKisla} -> ${maksKisla + 3} (+3)`;
     document.getElementById("prAltin").innerText = `${p.altinCarpan.toFixed(1)}x -> ${(p.altinCarpan + 0.5).toFixed(1)}x`;
     document.getElementById("prGuc").innerText = `${p.gucCarpan.toFixed(1)}x -> ${(p.gucCarpan + 0.4).toFixed(1)}x`;
     document.getElementById("btnPrestij").innerText = `🌟 Prestij Yap (${prestijFiyat}💰)`;
@@ -233,17 +242,17 @@ function prestijYap() {
     if (p.para < prestijFiyat) return alert(`Prestij için ${prestijFiyat}💰 gerekli!`);
     p.para = 100;
     p.prestij++;
-    maksKisla++;
+    maksKisla += 3;
     p.altinCarpan += 0.5;
     p.gucCarpan += 0.4;
-    prestijFiyat = Math.round(prestijFiyat * 1.85);
+    prestijFiyat = Math.round(prestijFiyat * 1.9);
     bol = 1;
     kislalar = []; ask = []; maxA = 3; aSv = 1; aCanSv = 1;
     temelFiyat = { can:30, kisla:80, kap:50, askGuc:70, askCan:60, has:40, hiz:40, maxCan:40 };
     if (kur) harita();
     fiyatlariGuncelle();
     sesPatla();
-    alert(`🌟 Tebrikler! Prestij ${p.prestij} oldun! Yeni kışla limiti: ${maksKisla}, Altın çarpanı: ${p.altinCarpan.toFixed(1)}x`);
+    alert(`🌟 Tebrikler! Prestij ${p.prestij} oldun! Yeni kışla limiti: ${maksKisla} (+3), Altın çarpanı: ${p.altinCarpan.toFixed(1)}x`);
 }
 
 function sec(ik, rk, c, h, hs, el) {
@@ -290,8 +299,10 @@ function odaKur(ozelId) {
         bag.push(c);
         c.on("data", (d) => {
             if (d.t === "g") {
-                uzak[c.peer] = { id:c.peer, ad:d.ad, ik:d.ik, rk:d.rk, x:300, y:300 };
+                uzak[c.peer] = { id:c.peer, ad:d.ad, ik:d.ik, rk:d.rk, x:250, y:250 };
                 lstGuncelle();
+                // Oyun zaten başladıysa sonradan katılan oyuncuyu anında haritaya al
+                if (akt && c.open) c.send({ t:"b", bin });
             } else if (d.t === "h" && uzak[c.peer]) {
                 uzak[c.peer].x = d.x; uzak[c.peer].y = d.y;
             } else if (d.t === "a") {
@@ -321,15 +332,18 @@ function katil(yenidenBaglanId) {
     peer.on("open", () => {
         kBag = peer.connect(k);
         kBag.on("open", () => {
-            if (!yenidenBaglanId) document.getElementById("drmTxt").innerText = "Bağlandı! Kurucunun başlatması bekleniyor...";
+            if (!yenidenBaglanId) document.getElementById("drmTxt").innerText = "Bağlandı! Oyuna giriliyor...";
             kBag.send({ t:"g", ad:p.ad, ik:p.ik, rk:p.renk });
         });
         kBag.on("data", (d) => {
-            if (d.t === "b") { bin = d.bin; sahneAc(); }
-            else if (d.t === "d") {
+            if (d.t === "b") {
+                bin = d.bin;
+                if (!akt) sahneAc();
+            } else if (d.t === "d") {
                 canv = d.canv; mer = d.mer; ask = d.ask; bol = d.bol; bin = d.bin; kislalar = d.kislalar;
                 odaUyeleri = d.uyeler || [];
                 uzak = d.oy; delete uzak[peer.id];
+                if (!akt) sahneAc();
                 if (d.od > 0) {
                     const kazanilan = Math.round(d.od * p.altinCarpan);
                     p.para += kazanilan;
@@ -337,7 +351,7 @@ function katil(yenidenBaglanId) {
                 }
             }
         });
-        // HOST GÖÇÜ: Kurucu odadan çıkarsa sıradaki oyuncu otomatik kurucu olur!
+        // HOST GÖÇÜ: Kurucu odadan çıkarsa sıradaki oyuncu otomatik yeni kurucu olur!
         kBag.on("close", () => {
             if (!akt) return;
             const kalanlar = odaUyeleri.filter(id => id !== odaUyeleri[0]);
@@ -374,7 +388,7 @@ function sahneAc() {
 }
 
 function cik() {
-    akt = 0; joyX = 0; joyY = 0; mobilAtes = false;
+    akt = 0; joyX = 0; joyY = 0; mobilAtes = false; fareBasili = false;
     if (peer) { peer.destroy(); peer = null; }
     const s = JSON.parse(localStorage.getItem("skZ") || "[]");
     s.push({ a:p.ad, b:bol, pr:p.prestij, p:p.para + (p.sv * 100) + (p.prestij * 1000) });
@@ -414,7 +428,7 @@ function karYukselt(tur) {
 
 function kKur() {
     if (!kur) return alert("Kışlayı oda kurucusu inşa edebilir!");
-    if (kislalar.length >= maksKisla) return alert(`Maksimum ${maksKisla} kışla sınırına ulaştın! Prestij yaparak limiti artırabilirsin.`);
+    if (kislalar.length >= maksKisla) return alert(`Maksimum ${maksKisla} kışla sınırına ulaştın! Prestij yaparak limiti +3 artırabilirsin.`);
     const f = temelFiyat.kisla;
     if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
     let kx = p.x, ky = p.y;
@@ -445,7 +459,6 @@ function aCan() {
     ask.forEach(a => { a.max += 50; a.can = a.max; });
     fiyatlariGuncelle();
 }
-
 function atesEt() {
     if (!akt || p.bek > 0) return;
     const h = yakin(p.x, p.y);
@@ -494,7 +507,6 @@ function harita() {
             if ((gx + gy + bol) % 3 !== 0) bin.push({ x: gx, y: gy, w: 210, h: 170 });
         }
     }
-    // Yeni şehre geçildiğinde kışlaları ve askerleri binaların içinden kurtar
     for (let k of kislalar) {
         if (eng(k.x, k.y, 34)) {
             const uygun = bosNoktaBul(35);
@@ -552,7 +564,8 @@ function yakin(x, y) {
     return ey;
 }
 
-cv.addEventListener("mousedown", (e) => { if (e.button === 0) atesEt(); });
+cv.addEventListener("mousedown", (e) => { if (e.button === 0) { fareBasili = true; atesEt(); } });
+window.addEventListener("mouseup", (e) => { if (e.button === 0) fareBasili = false; });
 window.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
     tus[k] = true;
@@ -575,7 +588,8 @@ function dongu() {
     if (!eng(p.x + dx, p.y, 18)) p.x += dx;
     if (!eng(p.x, p.y + dy, 18)) p.y += dy;
     if (p.bek > 0) p.bek--;
-    if (mobilAtes) atesEt();
+
+    if (mobilAtes || fareBasili || tus[" "]) atesEt();
 
     if (!kur && kBag && kBag.open) kBag.send({ t: "h", x: p.x, y: p.y });
 
@@ -657,7 +671,6 @@ function dongu() {
             if (cn.can <= 0) {
                 const odulCarp = cn.boss ? 5 : 1;
                 canv.splice(i, 1);
-                // Bölüm geçtikçe artan zombi altın ödülü
                 od = Math.round((25 + (bol * 18)) * odulCarp);
                 p.para += Math.round(od * p.altinCarpan);
                 p.xp += 35 * odulCarp;
@@ -673,7 +686,6 @@ function dongu() {
             bag.forEach(c => { if (c.open) c.send({ t: "d", canv, mer, ask, bol, bin, kislalar, oy: tum, od, uyeler }); });
         }
     }
-
     cx.save();
     cx.translate(-camX, -camY);
 
@@ -776,8 +788,7 @@ function dongu() {
     document.getElementById("hKis").innerText = kislalar.length + "/" + maksKisla;
     document.getElementById("kSayHud").innerText = kislalar.length + "/" + maksKisla;
     requestAnimationFrame(dongu);
-    }
+}
 </script>
 </body>
 </html>
-
