@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Zombi Şehri: Çok Oyunculu Metropol</title>
+<title>Zombi Şehri: Prestij & Çok Oyunculu</title>
 <script>
 document.write('<scr' + 'ipt src="https://unpkg.com' + '/peerjs@1.5.4/dist/peerjs.min.js"></scr' + 'ipt>');
 </script>
@@ -13,24 +13,23 @@ body { margin: 0; background: #111; color: #fff; font-family: 'Segoe UI', Arial,
 .ek { position: fixed; inset: 0; background: rgba(13, 16, 29, 0.96); display: flex; align-items: center; justify-content: center; z-index: 100; }
 .kt { background: #16213e; padding: 18px; border-radius: 14px; border: 2px solid #e94560; width: 420px; max-width: 92vw; max-height: 94vh; overflow-y: auto; text-align: center; box-shadow: 0 0 30px rgba(233, 69, 96, 0.35); }
 input { width: 100%; padding: 10px; margin: 6px 0; border-radius: 6px; border: 0; font-size: 14px; outline: none; touch-action: auto; user-select: text; -webkit-user-select: text; }
-.btn { padding: 8px 12px; border: 0; border-radius: 6px; background: #e94560; color: #fff; font-weight: bold; cursor: pointer; margin: 2px; font-size: 12px; transition: 0.15s; }
+.btn { padding: 7px 11px; border: 0; border-radius: 6px; background: #e94560; color: #fff; font-weight: bold; cursor: pointer; margin: 2px; font-size: 12px; transition: 0.15s; }
 .btn:hover { filter: brightness(1.15); }
 .mv { background: #0f3460; border: 1px solid #3498db; }
 .ys { background: #27ae60; }
 .mr { background: #8e44ad; }
+.sr { background: #d35400; border: 1px solid #f1c40f; }
 .gr { background: #34495e; }
 .ks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
 .kr { padding: 8px 4px; border: 2px solid #334; border-radius: 8px; cursor: pointer; background: #0f172a; transition: 0.15s; font-size: 13px; }
 .sc { border-color: #f1c40f; background: #1e293b; box-shadow: 0 0 12px rgba(241, 196, 15, 0.4); }
-#hud { position: fixed; top: 8px; left: 8px; right: 8px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: rgba(10, 15, 30, 0.88); padding: 6px 12px; border-radius: 10px; border: 1px solid #334; z-index: 20; font-size: 12px; }
-.pn { display: none; position: fixed; top: 58px; left: 10px; background: #16213e; border: 2px solid #f1c40f; padding: 12px; border-radius: 10px; width: 295px; max-width: 90vw; z-index: 50; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
-.st { background: #0f3460; padding: 8px 10px; margin: 6px 0; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+#hud { position: fixed; top: 8px; left: 8px; right: 8px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; background: rgba(10, 15, 30, 0.9); padding: 6px 12px; border-radius: 10px; border: 1px solid #334; z-index: 20; font-size: 12px; }
+.pn { display: none; position: fixed; top: 60px; left: 10px; background: #16213e; border: 2px solid #f1c40f; padding: 12px; border-radius: 10px; width: 320px; max-width: 92vw; z-index: 50; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
+.st { background: #0f3460; padding: 7px 10px; margin: 5px 0; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 canvas { display: block; cursor: crosshair; }
 
 #mobilKontrol { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 30; }
-@media (pointer: fine) and (hover: hover) {
-    #mobilKontrol { display: none !important; }
-}
+@media (pointer: fine) and (hover: hover) { #mobilKontrol { display: none !important; } }
 #joyAlan { position: fixed; bottom: 25px; left: 25px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(78, 204, 163, 0.5); pointer-events: auto; }
 #joyTop { position: absolute; top: 35px; left: 35px; width: 50px; height: 50px; border-radius: 50%; background: rgba(78, 204, 163, 0.85); box-shadow: 0 0 12px #4ecca3; }
 #atesBtn { position: fixed; bottom: 35px; right: 165px; width: 82px; height: 82px; border-radius: 50%; background: rgba(233, 69, 96, 0.85); border: 3px solid #fff; color: #fff; font-weight: bold; font-size: 15px; display: flex; align-items: center; justify-content: center; pointer-events: auto; box-shadow: 0 0 18px rgba(233, 69, 96, 0.7); }
@@ -39,7 +38,7 @@ canvas { display: block; cursor: crosshair; }
 </head>
 <body>
 <div id="giris" class="ek"><div class="kt">
-<h2 style="margin:0 0 8px;color:#e94560;font-size:20px">🧟 ZOMBİ ŞEHRİ: METROPOL</h2>
+<h2 style="margin:0 0 8px;color:#e94560;font-size:20px">🧟 ZOMBİ ŞEHRİ: PRESTİJ</h2>
 <input id="adIn" placeholder="Kahraman Adını Gir..." maxlength="15">
 <div class="ks">
 <div class="kr sc" onclick="sec('👮','#3498db',130,4.2,18,this)">👮<br><b>Polis</b><br><small>Dengeli</small></div>
@@ -75,32 +74,44 @@ Oda Kodun: <b id="kodTxt" style="color:#f1c40f;font-size:17px;user-select:all;-w
 </div></div>
 
 <div id="hud">
-<div>👤<b id="hAd"></b> | ❤️<b id="hCan">100</b> | 💰<b id="hPar">80</b> | ⭐Sv.<b id="hSv">1</b> | 🏙️<b id="hBol">1</b> | 🏰<b id="hKis">0/5</b> | 🌐<b id="hOda" style="color:#4ecca3"></b></div>
+<div>👤<b id="hAd"></b> | ❤️<b id="hCan">100</b> | 💰<b id="hPar">80</b> | ⭐Sv.<b id="hSv">1</b> | 🌟Pr.<b id="hPr" style="color:#f1c40f">0</b> | 🏙️<b id="hBol">1</b> | 🏰<b id="hKis">0/5</b> | 🌐<b id="hOda" style="color:#4ecca3"></b></div>
 <div>
-<button class="btn mv" onclick="pnl('p1')">🔫 Silah</button>
+<button class="btn mv" onclick="pnl('p1')">🔫 Cephanelik</button>
 <button class="btn mr" onclick="pnl('p3')">⬆️ Kahraman</button>
-<button class="btn mv" onclick="pnl('p2')">🏰 Kışla (<span id="kSayHud">0</span>/5)</button>
+<button class="btn mv" onclick="pnl('p2')">🏰 Kışla (<span id="kSayHud">0/5</span>)</button>
+<button class="btn sr" onclick="pnl('p4')">🌟 Prestij</button>
 <button class="btn gr" onclick="tamEkranYap()">⛶ Tam Ekran</button>
 <button class="btn" onclick="cik()">🚪 Lobi</button>
 </div>
 </div>
 
-<div id="p1" class="pn"><b>🔫 Silah & İyileşme</b><button style="float:right" onclick="pnl('p1')">X</button><hr>
-<div class="st"><span>💥 Ağır Pompalı (40 Hasar)</span><button class="btn" id="btnPompali" onclick="sil('pompali',40,28)">60💰</button></div>
-<div class="st"><span>⚡ Plazma Tüfeği (85 Hasar)</span><button class="btn" id="btnPlazma" onclick="sil('plazma',85,14)">150💰</button></div>
-<div class="st"><span>❤️ Tam Can Yenile</span><button class="btn" id="btnCan" onclick="canAl()">30💰</button></div>
+<div id="p1" class="pn"><b>🔫 Silah Envanteri (1-5 Tuşları)</b><button style="float:right" onclick="pnl('p1')">X</button><hr>
+<div id="silahListesi"></div>
+<hr style="border-color:#234">
+<div class="st"><span>❤️ Tam Can Yenile</span><button class="btn ys" id="btnCan" onclick="canAl()">30💰</button></div>
 </div>
 
 <div id="p3" class="pn"><b>⬆️ Kahraman Yükseltme</b><button style="float:right" onclick="pnl('p3')">X</button><hr>
-<div class="st"><span>⚔️ Saldırı Gücü (+10)</span><button class="btn mr" id="uHasBtn" onclick="karYukselt('has')">40💰</button></div>
+<div class="st"><span>⚔️ Temel Güç (+10)</span><button class="btn mr" id="uHasBtn" onclick="karYukselt('has')">40💰</button></div>
 <div class="st"><span>👟 Hareket Hızı (+0.5)</span><button class="btn mr" id="uHizBtn" onclick="karYukselt('hiz')">40💰</button></div>
 <div class="st"><span>🛡️ Maksimum Can (+35)</span><button class="btn mr" id="uCanBtn" onclick="karYukselt('can')">40💰</button></div>
 </div>
 
-<div id="p2" class="pn"><b>🏰 Kışla & Ordu (Maks 5 Kışla)</b><button style="float:right" onclick="pnl('p2')">X</button><hr>
+<div id="p2" class="pn"><b>🏰 Kışla & Ordu (Maks: <span id="maxKisTxt">5</span>)</b><button style="float:right" onclick="pnl('p2')">X</button><hr>
 <div class="st"><span>🏗️ Yeni Kışla İnşa Et</span><button class="btn" id="kBtn" onclick="kKur()">80💰</button></div>
 <div class="st"><span>💂 Asker Kapasitesi (+1)</span><button class="btn" id="btnKap" onclick="kap()">50💰</button></div>
-<div class="st"><span>⚔️ Asker Eğitimi (+Güç)</span><button class="btn" id="btnAskGuc" onclick="aGuc()">70💰</button></div>
+<div class="st"><span>⚔️ Asker Saldırı (+10)</span><button class="btn" id="btnAskGuc" onclick="aGuc()">70💰</button></div>
+<div class="st"><span>❤️ Asker Can/Zırh (+50)</span><button class="btn ys" id="btnAskCan" onclick="aCan()">60💰</button></div>
+</div>
+
+<div id="p4" class="pn"><b>🌟 Prestij Sistemi</b><button style="float:right" onclick="pnl('p4')">X</button><hr>
+<p style="font-size:12px;margin:4px 0;color:#ddd">Prestij yaptığında şehir sıfırlanır ama kalıcı güç kazanırsın:</p>
+<div style="background:#0f3460;padding:8px;border-radius:6px;font-size:12px;text-align:left;margin-bottom:8px">
+• 🏰 Maksimum Kışla Limiti: <b id="prKis">5 -> 6</b><br>
+• 💰 Altın Kazanç Çarpanı: <b id="prAltin">1.0x -> 1.5x</b><br>
+• ⚔️ Hasar Güç Çarpanı: <b id="prGuc">1.0x -> 1.4x</b>
+</div>
+<button class="btn sr" style="width:100%;padding:10px" id="btnPrestij" onclick="prestijYap()">🌟 Prestij Yap (2500💰)</button>
 </div>
 
 <div id="mobilKontrol">
@@ -134,11 +145,20 @@ window.addEventListener("resize", () => {
 });
 const HARITA_W = 2400, HARITA_H = 2400;
 
-let p = { ad:"", ik:"👮", renk:"#3498db", x:250, y:250, can:130, max:130, hiz:4.2, para:80, sv:1, xp:0, has:18, ahiz:22, bek:0 };
-let temelFiyat = { pompali:60, plazma:150, can:30, kisla:80, kap:50, askGuc:70, has:40, hiz:40, maxCan:40 };
-let bol = 1, akt = 0, tus = {}, bin = [], canv = [], mer = [], ask = [], kislalar = [], maxA = 3, aSv = 1, kSay = 0;
+let p = { ad:"", ik:"👮", renk:"#3498db", x:250, y:250, can:130, max:130, hiz:4.2, para:80, sv:1, xp:0, temelHas:18, prestij:0, altinCarpan:1, gucCarpan:1, bek:0 };
+let silahlar = [
+    { id:0, ad:"🔫 Standart Tabanca", has:15, ahiz:22, fiyat:0, alindi:true, renk:"#f1c40f", hiz:12 },
+    { id:1, ad:"💥 Ağır Pompalı", has:42, ahiz:30, fiyat:90, alindi:false, renk:"#e67e22", hiz:11 },
+    { id:2, ad:"⚡ Plazma Tüfeği", has:75, ahiz:14, fiyat:240, alindi:false, renk:"#00d2d3", hiz:15 },
+    { id:3, ad:"🔦 Lazer Topu", has:130, ahiz:18, fiyat:550, alindi:false, renk:"#ff00ff", hiz:18 },
+    { id:4, ad:"🚀 Roketatar", has:260, ahiz:36, fiyat:1100, alindi:false, renk:"#ff4757", hiz:10 }
+];
+let aktifSilah = 0;
+let maksKisla = 5, prestijFiyat = 2500;
+let temelFiyat = { can:30, kisla:80, kap:50, askGuc:70, askCan:60, has:40, hiz:40, maxCan:40 };
+let bol = 1, akt = 0, tus = {}, bin = [], canv = [], mer = [], ask = [], kislalar = [], maxA = 3, aSv = 1, aCanSv = 1, kSay = 0;
 let joyX = 0, joyY = 0, mobilAtes = false;
-let peer = null, kur = 0, oda = "", bag = [], kBag = null, uzak = {};
+let peer = null, kur = 0, oda = "", bag = [], kBag = null, uzak = {}, odaUyeleri = [];
 
 const TEMALAR = [
     { ad:"Gündüz Metropolü", zemin:"#2c3e50", yol:"#34495e", bina:"#1e272e", cizgi:"#95a5a6" },
@@ -161,25 +181,73 @@ function tamEkranYap() {
     }
 }
 
-function fiyatHesapla(anahtar) {
-    return temelFiyat[anahtar];
+function silahMenusuCiz() {
+    let html = "";
+    for (let i = 0; i < silahlar.length; i++) {
+        const s = silahlar[i];
+        let btnHtml = "";
+        if (!s.alindi) {
+            btnHtml = `<button class="btn" onclick="silahIslem(${i})">${s.fiyat}💰 Al</button>`;
+        } else if (aktifSilah === i) {
+            btnHtml = `<button class="btn ys" disabled>✅ Kuşanıldı</button>`;
+        } else {
+            btnHtml = `<button class="btn mv" onclick="silahIslem(${i})">Kuşan [${i+1}]</button>`;
+        }
+        html += `<div class="st"><span>${s.ad} <small>(+${s.has})</small></span>${btnHtml}</div>`;
+    }
+    document.getElementById("silahListesi").innerHTML = html;
+}
+
+function silahIslem(idx) {
+    const s = silahlar[idx];
+    if (!s.alindi) {
+        if (p.para < s.fiyat) return alert("Yetersiz altın! (" + s.fiyat + "💰 lazım)");
+        p.para -= s.fiyat;
+        s.alindi = true;
+    }
+    aktifSilah = idx;
+    silahMenusuCiz();
+    sesAtes();
 }
 
 function fiyatlariGuncelle() {
-    document.getElementById("btnPompali").innerText = fiyatHesapla("pompali") + "💰";
-    document.getElementById("btnPlazma").innerText = fiyatHesapla("plazma") + "💰";
-    document.getElementById("btnCan").innerText = fiyatHesapla("can") + "💰";
-    document.getElementById("uHasBtn").innerText = fiyatHesapla("has") + "💰";
-    document.getElementById("uHizBtn").innerText = fiyatHesapla("hiz") + "💰";
-    document.getElementById("uCanBtn").innerText = fiyatHesapla("maxCan") + "💰";
-    document.getElementById("btnKap").innerText = fiyatHesapla("kap") + "💰";
-    document.getElementById("btnAskGuc").innerText = fiyatHesapla("askGuc") + "💰";
-    if (kislalar.length >= 5) document.getElementById("kBtn").innerText = "MAX (5/5)";
-    else document.getElementById("kBtn").innerText = fiyatHesapla("kisla") + "💰";
+    silahMenusuCiz();
+    document.getElementById("btnCan").innerText = temelFiyat.can + "💰";
+    document.getElementById("uHasBtn").innerText = temelFiyat.has + "💰";
+    document.getElementById("uHizBtn").innerText = temelFiyat.hiz + "💰";
+    document.getElementById("uCanBtn").innerText = temelFiyat.maxCan + "💰";
+    document.getElementById("btnKap").innerText = temelFiyat.kap + "💰";
+    document.getElementById("btnAskGuc").innerText = temelFiyat.askGuc + "💰";
+    document.getElementById("btnAskCan").innerText = temelFiyat.askCan + "💰";
+    document.getElementById("maxKisTxt").innerText = maksKisla;
+    if (kislalar.length >= maksKisla) document.getElementById("kBtn").innerText = `MAX (${kislalar.length}/${maksKisla})`;
+    else document.getElementById("kBtn").innerText = temelFiyat.kisla + "💰";
+
+    document.getElementById("prKis").innerText = `${maksKisla} -> ${maksKisla + 1}`;
+    document.getElementById("prAltin").innerText = `${p.altinCarpan.toFixed(1)}x -> ${(p.altinCarpan + 0.5).toFixed(1)}x`;
+    document.getElementById("prGuc").innerText = `${p.gucCarpan.toFixed(1)}x -> ${(p.gucCarpan + 0.4).toFixed(1)}x`;
+    document.getElementById("btnPrestij").innerText = `🌟 Prestij Yap (${prestijFiyat}💰)`;
+}
+
+function prestijYap() {
+    if (p.para < prestijFiyat) return alert(`Prestij için ${prestijFiyat}💰 gerekli!`);
+    p.para = 100;
+    p.prestij++;
+    maksKisla++;
+    p.altinCarpan += 0.5;
+    p.gucCarpan += 0.4;
+    prestijFiyat = Math.round(prestijFiyat * 1.85);
+    bol = 1;
+    kislalar = []; ask = []; maxA = 3; aSv = 1; aCanSv = 1;
+    temelFiyat = { can:30, kisla:80, kap:50, askGuc:70, askCan:60, has:40, hiz:40, maxCan:40 };
+    if (kur) harita();
+    fiyatlariGuncelle();
+    sesPatla();
+    alert(`🌟 Tebrikler! Prestij ${p.prestij} oldun! Yeni kışla limiti: ${maksKisla}, Altın çarpanı: ${p.altinCarpan.toFixed(1)}x`);
 }
 
 function sec(ik, rk, c, h, hs, el) {
-    p.ik = ik; p.renk = rk; p.can = c; p.max = c; p.hiz = h; p.has = hs;
+    p.ik = ik; p.renk = rk; p.can = c; p.max = c; p.hiz = h; p.temelHas = hs;
     document.querySelectorAll(".kr").forEach(k => k.classList.remove("sc"));
     el.classList.add("sc");
 }
@@ -187,7 +255,7 @@ function sec(ik, rk, c, h, hs, el) {
 function skorListesiGoster() {
     const s = JSON.parse(localStorage.getItem("skZ") || "[]");
     document.getElementById("skrDiv").innerHTML = s.length
-        ? s.map((x, i) => `<div><b>#${i+1} ${x.a}</b> — Şehir ${x.b} (${x.p} Puan)</div>`).join("")
+        ? s.map((x, i) => `<div><b>#${i+1} ${x.a}</b> — Pr.${x.pr || 0} | Şehir ${x.b} (${x.p} Puan)</div>`).join("")
         : "Henüz kayıtlı skor yok";
 }
 
@@ -201,54 +269,87 @@ function lobiAc() {
     document.getElementById("lobi").style.display = "flex";
     skorListesiGoster();
 }
-
 function tekBaslat() {
     kur = 1; oda = "Tek Oyunculu";
     harita();
     sahneAc();
 }
 
-function odaKur() {
+function odaKur(ozelId) {
     if (typeof Peer === "undefined") return alert("Çok oyunculu bağlantı yüklenemedi! İnternet bağlantını kontrol et.");
     if (peer) peer.destroy();
-    kur = 1; oda = "sehir-" + Math.floor(1000 + Math.random() * 9000);
+    kur = 1;
+    oda = ozelId || ("sehir-" + Math.floor(1000 + Math.random() * 9000));
     peer = new Peer(oda);
-    document.getElementById("kDiv").style.display = "block";
-    peer.on("open", (id) => { document.getElementById("kodTxt").innerText = id; lstGuncelle(); });
+    if (!ozelId) document.getElementById("kDiv").style.display = "block";
+    peer.on("open", (id) => {
+        if (!ozelId) document.getElementById("kodTxt").innerText = id;
+        lstGuncelle();
+    });
     peer.on("connection", (c) => {
         bag.push(c);
         c.on("data", (d) => {
-            if (d.t === "g") { uzak[c.peer] = { ad:d.ad, ik:d.ik, rk:d.rk, x:300, y:300 }; lstGuncelle(); }
-            else if (d.t === "h" && uzak[c.peer]) { uzak[c.peer].x = d.x; uzak[c.peer].y = d.y; }
-            else if (d.t === "a") { mer.push(d.m); sesAtes(); }
+            if (d.t === "g") {
+                uzak[c.peer] = { id:c.peer, ad:d.ad, ik:d.ik, rk:d.rk, x:300, y:300 };
+                lstGuncelle();
+            } else if (d.t === "h" && uzak[c.peer]) {
+                uzak[c.peer].x = d.x; uzak[c.peer].y = d.y;
+            } else if (d.t === "a") {
+                mer.push(d.m); sesAtes();
+            }
         });
-        c.on("close", () => { delete uzak[c.peer]; lstGuncelle(); });
+        c.on("close", () => {
+            delete uzak[c.peer];
+            bag = bag.filter(x => x.open);
+            lstGuncelle();
+        });
     });
 }
 
 function lstGuncelle() {
-    document.getElementById("lstTxt").innerText = "Lobide: " + [p.ad, ...Object.values(uzak).map(u => u.ad)].join(", ");
+    const el = document.getElementById("lstTxt");
+    if (el) el.innerText = "Lobide: " + [p.ad, ...Object.values(uzak).map(u => u.ad)].join(", ");
 }
 
-function katil() {
+function katil(yenidenBaglanId) {
     if (typeof Peer === "undefined") return alert("İnternet bağlantısı gerekli!");
-    const k = document.getElementById("katIn").value.trim();
+    const k = yenidenBaglanId || document.getElementById("katIn").value.trim();
     if (!k) return alert("Oda kodunu gir!");
     if (peer) peer.destroy();
     kur = 0; oda = k; peer = new Peer();
-    document.getElementById("drmTxt").innerText = "Bağlanılıyor...";
+    if (!yenidenBaglanId) document.getElementById("drmTxt").innerText = "Bağlanılıyor...";
     peer.on("open", () => {
         kBag = peer.connect(k);
         kBag.on("open", () => {
-            document.getElementById("drmTxt").innerText = "Bağlandı! Kurucunun başlatması bekleniyor...";
+            if (!yenidenBaglanId) document.getElementById("drmTxt").innerText = "Bağlandı! Kurucunun başlatması bekleniyor...";
             kBag.send({ t:"g", ad:p.ad, ik:p.ik, rk:p.renk });
         });
         kBag.on("data", (d) => {
             if (d.t === "b") { bin = d.bin; sahneAc(); }
             else if (d.t === "d") {
                 canv = d.canv; mer = d.mer; ask = d.ask; bol = d.bol; bin = d.bin; kislalar = d.kislalar;
+                odaUyeleri = d.uyeler || [];
                 uzak = d.oy; delete uzak[peer.id];
-                if (d.od > 0) { p.para += d.od; p.xp += 25; }
+                if (d.od > 0) {
+                    const kazanilan = Math.round(d.od * p.altinCarpan);
+                    p.para += kazanilan;
+                    p.xp += 25;
+                }
+            }
+        });
+        // HOST GÖÇÜ: Kurucu odadan çıkarsa sıradaki oyuncu otomatik kurucu olur!
+        kBag.on("close", () => {
+            if (!akt) return;
+            const kalanlar = odaUyeleri.filter(id => id !== odaUyeleri[0]);
+            if (kalanlar.length > 0 && kalanlar[0] === peer.id) {
+                const yeniOda = oda + "-y";
+                odaKur(yeniOda);
+                document.getElementById("hOda").innerText = yeniOda + " (Yeni Kurucu)";
+            } else if (kalanlar.length > 0) {
+                setTimeout(() => katil(oda + "-y"), 1200);
+            } else {
+                kur = 1;
+                document.getElementById("hOda").innerText = "Tek Oyunculu";
             }
         });
     });
@@ -274,8 +375,9 @@ function sahneAc() {
 
 function cik() {
     akt = 0; joyX = 0; joyY = 0; mobilAtes = false;
+    if (peer) { peer.destroy(); peer = null; }
     const s = JSON.parse(localStorage.getItem("skZ") || "[]");
-    s.push({ a:p.ad, b:bol, p:p.para + (p.sv * 100) });
+    s.push({ a:p.ad, b:bol, pr:p.prestij, p:p.para + (p.sv * 100) + (p.prestij * 1000) });
     s.sort((a, b) => b.p - a.p);
     localStorage.setItem("skZ", JSON.stringify(s.slice(0, 5)));
     document.getElementById("hud").style.display = "none";
@@ -292,58 +394,67 @@ function pnl(id) {
     fiyatlariGuncelle();
 }
 
-function sil(anahtar, h, ah) {
-    const f = fiyatHesapla(anahtar);
-    if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
-    p.para -= f; p.has = h; p.ahiz = ah; temelFiyat[anahtar] = Math.round(temelFiyat[anahtar] * 1.4);
-    fiyatlariGuncelle(); sesAtes();
-}
 function canAl() {
-    const f = fiyatHesapla("can");
-    if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
-    p.para -= f; p.can = Math.min(p.max, p.can + 70); temelFiyat.can = Math.round(temelFiyat.can * 1.3);
+    if (p.para < temelFiyat.can) return alert("Yetersiz altın! (" + temelFiyat.can + "💰 lazım)");
+    p.para -= temelFiyat.can; p.can = Math.min(p.max, p.can + 80);
+    temelFiyat.can = Math.round(temelFiyat.can * 1.25);
     fiyatlariGuncelle();
 }
+
 function karYukselt(tur) {
     const anahtar = (tur === "can") ? "maxCan" : tur;
-    const f = fiyatHesapla(anahtar);
+    const f = temelFiyat[anahtar];
     if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
-    p.para -= f; temelFiyat[anahtar] = Math.round(temelFiyat[anahtar] * 1.5);
-    if (tur === "has") p.has += 10;
+    p.para -= f; temelFiyat[anahtar] = Math.round(f * 1.45);
+    if (tur === "has") p.temelHas += 10;
     else if (tur === "hiz") p.hiz += 0.5;
     else if (tur === "can") { p.max += 35; p.can = p.max; }
     fiyatlariGuncelle(); sesAtes();
 }
+
 function kKur() {
     if (!kur) return alert("Kışlayı oda kurucusu inşa edebilir!");
-    if (kislalar.length >= 5) return alert("Maksimum 5 kışla sınırına ulaştın!");
-    const f = fiyatHesapla("kisla");
+    if (kislalar.length >= maksKisla) return alert(`Maksimum ${maksKisla} kışla sınırına ulaştın! Prestij yaparak limiti artırabilirsin.`);
+    const f = temelFiyat.kisla;
     if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
     let kx = p.x, ky = p.y;
     if (eng(kx, ky, 34)) { const uygun = bosNoktaBul(35); kx = uygun.x; ky = uygun.y; }
-    p.para -= f; temelFiyat.kisla = Math.round(temelFiyat.kisla * 1.6);
+    p.para -= f; temelFiyat.kisla = Math.round(f * 1.55);
     kislalar.push({ x:kx, y:ky }); maxA += 2;
     fiyatlariGuncelle(); sesPatla();
 }
+
 function kap() {
-    const f = fiyatHesapla("kap");
+    const f = temelFiyat.kap;
     if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
-    p.para -= f; maxA++; temelFiyat.kap = Math.round(temelFiyat.kap * 1.4); fiyatlariGuncelle();
+    p.para -= f; maxA++; temelFiyat.kap = Math.round(f * 1.4); fiyatlariGuncelle();
 }
+
 function aGuc() {
-    const f = fiyatHesapla("askGuc");
+    const f = temelFiyat.askGuc;
     if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
-    p.para -= f; aSv++; temelFiyat.askGuc = Math.round(temelFiyat.askGuc * 1.45);
-    ask.forEach(a => { a.max += 35; a.can = a.max; a.has += 10; });
+    p.para -= f; aSv++; temelFiyat.askGuc = Math.round(f * 1.45);
+    ask.forEach(a => { a.has += 10; });
     fiyatlariGuncelle();
 }
+
+function aCan() {
+    const f = temelFiyat.askCan;
+    if (p.para < f) return alert("Yetersiz altın! (" + f + "💰 lazım)");
+    p.para -= f; aCanSv++; temelFiyat.askCan = Math.round(f * 1.45);
+    ask.forEach(a => { a.max += 50; a.can = a.max; });
+    fiyatlariGuncelle();
+}
+
 function atesEt() {
     if (!akt || p.bek > 0) return;
     const h = yakin(p.x, p.y);
     if (!h) return;
+    const s = silahlar[aktifSilah];
     const a = Math.atan2(h.y - p.y, h.x - p.x);
-    const m = { x: p.x, y: p.y, vx: Math.cos(a) * 12, vy: Math.sin(a) * 12, has: p.has + (p.sv * 6), dost: 1, rk: p.renk };
-    p.bek = p.ahiz; sesAtes();
+    const toplamHasar = Math.round((p.temelHas + s.has + (p.sv * 6)) * p.gucCarpan);
+    const m = { x: p.x, y: p.y, vx: Math.cos(a) * s.hiz, vy: Math.sin(a) * s.hiz, has: toplamHasar, dost: 1, rk: s.renk };
+    p.bek = s.ahiz; sesAtes();
     if (kur) mer.push(m);
     else if (kBag && kBag.open) kBag.send({ t: "a", m });
 }
@@ -383,6 +494,18 @@ function harita() {
             if ((gx + gy + bol) % 3 !== 0) bin.push({ x: gx, y: gy, w: 210, h: 170 });
         }
     }
+    // Yeni şehre geçildiğinde kışlaları ve askerleri binaların içinden kurtar
+    for (let k of kislalar) {
+        if (eng(k.x, k.y, 34)) {
+            const uygun = bosNoktaBul(35);
+            k.x = uygun.x; k.y = uygun.y;
+        }
+    }
+    for (let i = 0; i < ask.length; i++) {
+        ask[i].x = 250 + (i % 5) * 35;
+        ask[i].y = 310 + Math.floor(i / 5) * 35;
+    }
+
     const zTipler = ["🧟", "🧟‍♂️", "🧟‍♀️"];
     for (let i = 0; i < 5 + (bol * 2); i++) {
         let nokta = bosNoktaBul(30);
@@ -430,7 +553,14 @@ function yakin(x, y) {
 }
 
 cv.addEventListener("mousedown", (e) => { if (e.button === 0) atesEt(); });
-window.addEventListener("keydown", (e) => { tus[e.key.toLowerCase()] = true; });
+window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    tus[k] = true;
+    if (["1", "2", "3", "4", "5"].includes(k)) {
+        const idx = parseInt(k) - 1;
+        if (silahlar[idx] && silahlar[idx].alindi) silahIslem(idx);
+    }
+});
 window.addEventListener("keyup", (e) => { tus[e.key.toLowerCase()] = false; });
 function dongu() {
     if (!akt) return;
@@ -464,7 +594,8 @@ function dongu() {
                     const tx = kSec.x + Math.cos(aci) * 35, ty = kSec.y + Math.sin(aci) * 35;
                     if (!eng(tx, ty, 14)) { dogum = { x: tx, y: ty }; break; }
                 }
-                ask.push({ x: dogum.x, y: dogum.y, can: 60 + (aSv * 30), max: 60 + (aSv * 30), has: 12 + (aSv * 7), bek: 0 });
+                const askMaxCan = 60 + (aCanSv * 50);
+                ask.push({ x: dogum.x, y: dogum.y, can: askMaxCan, max: askMaxCan, has: 12 + (aSv * 10), bek: 0 });
             }
         }
 
@@ -526,8 +657,10 @@ function dongu() {
             if (cn.can <= 0) {
                 const odulCarp = cn.boss ? 5 : 1;
                 canv.splice(i, 1);
-                od = (25 * bol) * odulCarp;
-                p.para += od; p.xp += 35 * odulCarp;
+                // Bölüm geçtikçe artan zombi altın ödülü
+                od = Math.round((25 + (bol * 18)) * odulCarp);
+                p.para += Math.round(od * p.altinCarpan);
+                p.xp += 35 * odulCarp;
                 sesPatla();
                 while (p.xp >= 100) { p.sv++; p.xp -= 100; p.max += 25; p.can = p.max; }
             }
@@ -535,8 +668,9 @@ function dongu() {
         if (canv.length === 0) { bol++; harita(); }
         if (peer && peer.id) {
             const tum = { ...uzak };
-            tum[peer.id] = { ad: p.ad, ik: p.ik, rk: p.renk, x: p.x, y: p.y };
-            bag.forEach(c => { if (c.open) c.send({ t: "d", canv, mer, ask, bol, bin, kislalar, oy: tum, od }); });
+            tum[peer.id] = { id: peer.id, ad: p.ad, ik: p.ik, rk: p.renk, x: p.x, y: p.y };
+            const uyeler = [peer.id, ...bag.filter(c => c.open).map(c => c.peer)];
+            bag.forEach(c => { if (c.open) c.send({ t: "d", canv, mer, ask, bol, bin, kislalar, oy: tum, od, uyeler }); });
         }
     }
 
@@ -637,13 +771,13 @@ function dongu() {
     document.getElementById("hCan").innerText = Math.ceil(p.can);
     document.getElementById("hPar").innerText = p.para;
     document.getElementById("hSv").innerText = p.sv;
+    document.getElementById("hPr").innerText = p.prestij;
     document.getElementById("hBol").innerText = bol + " (" + tema.ad + ")";
-    document.getElementById("hKis").innerText = kislalar.length + "/5";
-    document.getElementById("kSayHud").innerText = kislalar.length;
+    document.getElementById("hKis").innerText = kislalar.length + "/" + maksKisla;
+    document.getElementById("kSayHud").innerText = kislalar.length + "/" + maksKisla;
     requestAnimationFrame(dongu);
     }
 </script>
 </body>
 </html>
-
 
